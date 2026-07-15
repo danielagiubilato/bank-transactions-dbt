@@ -1,0 +1,15 @@
+# Questo file dice a dbt DOVE salvare i dati (il "profilo" di connessione).
+# Con DuckDB non serve un server: e' semplicemente un file sul tuo computer.
+#
+# IMPORTANTE: normalmente questo file va in una cartella nascosta (~/.dbt/profiles.yml),
+# non dentro il progetto stesso, perche' puo' contenere credenziali sensibili
+# (qui non ce ne sono, essendo DuckDB locale, ma e' buona pratica).
+# Le istruzioni nel README ti dicono esattamente dove metterlo.
+
+bank_transactions:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: bank_transactions.duckdb
+      threads: 4

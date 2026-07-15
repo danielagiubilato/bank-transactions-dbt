@@ -1,0 +1,15 @@
+name: 'bank_transactions'
+version: '1.0.0'
+config-version: 2
+
+profile: 'bank_transactions'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+
+models:
+  bank_transactions:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

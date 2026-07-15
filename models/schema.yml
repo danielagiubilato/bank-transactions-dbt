@@ -1,0 +1,31 @@
+version: 2
+
+seeds:
+  - name: raw_transactions
+    description: "Dati grezzi di transazioni, cosi' come arriverebbero da un sistema sorgente"
+
+models:
+  - name: stg_transactions
+    description: "Transazioni pulite: merchant e categoria mancanti sono gestiti, importi invalidi scartati"
+    columns:
+      - name: transaction_id
+        description: "Identificativo univoco della transazione"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: amount
+        tests:
+          - not_null
+
+  - name: spending_by_category
+    description: "Spesa aggregata per cliente, categoria e mese — pronta per dashboard o analisi"
+    columns:
+      - name: customer_id
+        tests:
+          - not_null
+      - name: total_spent
+        tests:
+          - not_null
